@@ -11,6 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      workflows: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -26,7 +27,6 @@ jobs:
           mkdir -p _temp_unpack
           unzip -q "$ARCHIVE" -d _temp_unpack
 
-          # Якщо всередині архіву одна загальна папка — переносимо її вміст у корінь
           COUNT=$(find _temp_unpack -mindepth 1 -maxdepth 1 | wc -l)
           SINGLE_DIR=$(find _temp_unpack -mindepth 1 -maxdepth 1 -type d | head -n 1)
           if [ "$COUNT" -eq 1 ] && [ -n "$SINGLE_DIR" ]; then
